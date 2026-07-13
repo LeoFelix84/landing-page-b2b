@@ -4,55 +4,89 @@ import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const cards = [
+// ─── DADOS (EDITAR DEPOIS) ───
+
+const depoimentos = [
   {
-    id: "01",
-    metric: "-65%",
-    label: "Tempo de Obra",
-    quote: "Esqueça 18 meses de canteiro. Com peças industrializadas, o vão é liberado no mesmo dia. Prédio faturando meses antes significa ROI antecipado para o incorporador.",
-    author: "Logística & Cronograma",
-    role: "Lote 12×30m otimizado",
+    metrica: "Em dias, não meses",
+    subtitulo: "Montagem da estrutura principal",
+    texto: "Trabalhar com a estrutura industrializada significou transformar nosso maior gargalo em solução. Liberamos o cronograma e antecipamos nossas vendas.",
+    autor: "João Silva",
+    cargo: "Diretor de Engenharia, Construtora Alfa",
   },
   {
-    id: "02",
-    metric: "-85%",
-    label: "Desperdício de Material",
-    quote: "Sem pilhas de areia, brita ou formas perdidas ocupando o terreno. O modelo Just-in-Time traz a peça na hora exata da montagem, eliminando o caos do sistema in-loco.",
-    author: "Canteiro Enxuto",
-    role: "Fundações e Estrutura",
+    metrica: "Risco 0",
+    subtitulo: "Previsibilidade de orçamento",
+    texto: "A maior dor do incorporador é o aditivo contratual surpresa. Com o sistema pré-fabricado, a precisão milimétrica garantiu o custo cravado do início ao fim.",
+    autor: "Carlos Mendes",
+    cargo: "Sócio-Diretor, Mendes Incorporações",
+  },
+];
+
+const tabela = [
+  {
+    fase: "Canteiro & Logística",
+    convencional: { label: "Estoque", valor: "Caótico e volumoso" },
+    prefab: { label: "Estoque", valor: "Just-in-Time" },
+    resultado: { label: "Área livre", valor: "+80% de espaço útil" },
   },
   {
-    id: "03",
-    metric: "100%",
-    label: "Custo Fechado",
-    quote: "Chega de aditivos surpresas por chuvas ou erros humanos. Paredes com encaixe milimétrico garantem que seu planejamento inicial seja exatamente o valor final da obra.",
-    author: "Previsibilidade Financeira",
-    role: "Fechamento e Cobertura",
+    fase: "Fundações & Locação",
+    convencional: { label: "Riscos", valor: "Clima / Chuva / Erros" },
+    prefab: { label: "Riscos", valor: "Isolados e precisos" },
+    resultado: { label: "Previsibilidade", valor: "Cronograma exato" },
+  },
+  {
+    fase: "Estrutura & Lajes",
+    convencional: { label: "Cura do concreto", valor: "Semanas parado" },
+    prefab: { label: "Montagem a seco", valor: "Imediata" },
+    resultado: { label: "Tempo ganho", valor: "40% mais rápido" },
+  },
+  {
+    fase: "Fechamento & Cobertura",
+    convencional: { label: "Desperdício", valor: "Média de 25%" },
+    prefab: { label: "Desperdício", valor: "Abaixo de 5%" },
+    resultado: { label: "Economia", valor: "Corte drástico de custos" },
+  },
+];
+
+const metricasAutoridade = [
+  {
+    dado: "500k+",
+    descricao: "Metros quadrados entregues e validados em projetos de alto padrão.",
+  },
+  {
+    dado: "15+",
+    descricao: "Anos de mercado transformando a engenharia de ponta a ponta.",
+  },
+  {
+    dado: "100%",
+    descricao: "Das obras finalizadas rigorosamente dentro do orçamento contratado.",
   },
 ];
 
 export default function Comparison() {
   const sectionRef = useRef<HTMLDivElement>(null);
-  const sliderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
-      const slider = sliderRef.current;
-      if (!slider) return;
-
-      // Scroll horizontal preso na tela (1 dobra)
-      gsap.to(slider, {
-        x: () => -(slider.scrollWidth - window.innerWidth),
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          pin: true,
-          scrub: 1,
-          end: () => "+=" + slider.scrollWidth,
-          anticipatePin: 1,
-        },
+      gsap.utils.toArray(".reveal-item").forEach((item: any) => {
+        gsap.fromTo(
+          item,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: item,
+              start: "top 85%",
+            },
+          }
+        );
       });
     }, sectionRef);
 
@@ -62,57 +96,115 @@ export default function Comparison() {
   return (
     <section
       ref={sectionRef}
-      className="relative z-20 h-screen w-full overflow-hidden rounded-t-3xl bg-[#F7F6F5] text-neutral-900 shadow-[0_-10px_30px_rgba(0,0,0,0.5)]"
+      className="relative bg-black px-6 py-24 text-white md:px-12 lg:px-24 lg:py-40"
     >
-      {/* Título fixo no canto */}
-      <div className="pointer-events-none absolute left-8 top-8 z-30 md:left-12 md:top-12">
-        <p className="text-xs uppercase tracking-[0.25em] text-neutral-400">
-          In-loco vs Pré-fabricada
-        </p>
-      </div>
+      <div className="mx-auto max-w-7xl">
+        {/* TÍTULO DA SEÇÃO */}
+        <div className="reveal-item mb-16">
+          <span className="mb-4 inline-block text-xs uppercase tracking-[0.25em] text-neutral-500">
+            Prova dos Números
+          </span>
+          <h2 className="text-4xl font-light tracking-tight md:text-5xl">
+            Onde o Pré-fabricado{" "}
+            <span className="font-semibold text-white">ganha de lavada</span>
+          </h2>
+        </div>
 
-      {/* Slider horizontal */}
-      <div
-        ref={sliderRef}
-        className="flex h-full w-[300vw] items-center px-8 md:px-16 lg:px-24"
-      >
-        {cards.map((card) => (
-          <div
-            key={card.id}
-            className="flex w-screen flex-col items-center justify-center gap-8 pr-8 md:flex-row md:pr-16 lg:pr-32"
-          >
-            {/* Lado esquerdo — métrica grande */}
-            <div className="flex w-full flex-col justify-center md:w-1/2">
-              <h3 className="text-7xl font-light tracking-tighter md:text-9xl">
-                {card.metric}
-              </h3>
-              <p className="mt-2 text-lg font-light text-neutral-500 md:text-2xl">
-                {card.label}
-              </p>
-            </div>
-
-            {/* Lado direito — quote + autor */}
-            <div className="flex w-full flex-col justify-center border-t border-neutral-300/50 pt-8 md:w-1/2 md:border-l md:border-t-0 md:pl-12 md:pt-0">
-              <p className="text-xl font-light italic leading-relaxed text-neutral-800 md:text-3xl">
-                <span className="font-serif text-[#FF683D]">"</span>
-                {card.quote}
-                <span className="font-serif text-[#FF683D]">"</span>
-              </p>
-
-              <div className="mt-8 flex items-center gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-200 text-sm font-bold text-neutral-600">
-                  {card.id}
+        {/* PARTE 1: CARDS DE IMPACTO */}
+        <div className="reveal-item mb-24 grid gap-8 md:grid-cols-2 lg:gap-12">
+          {depoimentos.map((dep, i) => (
+            <div
+              key={i}
+              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-8 transition-colors hover:bg-white/[0.05]"
+            >
+              <div>
+                <h3 className="mb-2 text-4xl font-bold tracking-tight text-[#FF683D] lg:text-5xl">
+                  {dep.metrica}
+                </h3>
+                <p className="mb-8 text-xs font-semibold uppercase tracking-widest text-neutral-400">
+                  {dep.subtitulo}
+                </p>
+                <p className="text-lg font-light leading-relaxed text-neutral-200 md:text-xl">
+                  &ldquo;{dep.texto}&rdquo;
+                </p>
+              </div>
+              <div className="mt-10 flex items-center gap-4 border-t border-white/10 pt-6">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-neutral-800 text-sm font-bold text-neutral-400">
+                  {i === 0 ? "JS" : "CM"}
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-neutral-900">
-                    {card.author}
-                  </p>
-                  <p className="text-sm text-neutral-500">{card.role}</p>
+                  <p className="text-sm font-semibold text-white">{dep.autor}</p>
+                  <p className="text-sm text-neutral-400">{dep.cargo}</p>
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+
+        {/* PARTE 2: TABELA COMPARATIVA */}
+        <div className="reveal-item mb-32">
+          {/* Cabeçalho */}
+          <div className="mb-4 hidden border-b border-white/20 pb-4 text-xs font-semibold uppercase tracking-widest text-neutral-500 md:flex">
+            <div className="w-1/4">Etapa da Obra</div>
+            <div className="w-1/4">Convencional</div>
+            <div className="w-1/4 text-white">Pré-Fabricada</div>
+            <div className="w-1/4 text-[#FF683D]">Resultado</div>
           </div>
-        ))}
+
+          {/* Linhas */}
+          <div className="flex flex-col">
+            {tabela.map((linha, i) => (
+              <div
+                key={i}
+                className="flex flex-col gap-3 border-b border-white/10 py-6 transition-colors hover:bg-white/[0.02] md:flex-row md:items-center md:gap-0 lg:py-8"
+              >
+                <div className="w-full font-medium text-white md:w-1/4">
+                  {linha.fase}
+                </div>
+                <div className="flex w-full gap-4 md:w-3/4 md:gap-0">
+                  <div className="w-1/3 md:w-1/3">
+                    <p className="text-xs uppercase text-neutral-500">
+                      {linha.convencional.label}
+                    </p>
+                    <p className="text-base font-light text-neutral-400">
+                      {linha.convencional.valor}
+                    </p>
+                  </div>
+                  <div className="w-1/3 md:w-1/3">
+                    <p className="text-xs uppercase text-neutral-300">
+                      {linha.prefab.label}
+                    </p>
+                    <p className="text-base font-medium text-white">
+                      {linha.prefab.valor}
+                    </p>
+                  </div>
+                  <div className="w-1/3 md:w-1/3">
+                    <p className="text-xs uppercase text-[#FF683D]/70">
+                      {linha.resultado.label}
+                    </p>
+                    <p className="text-base font-semibold text-[#FF683D]">
+                      {linha.resultado.valor}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* PARTE 3: MÉTRICAS DE AUTORIDADE */}
+        <div className="reveal-item grid gap-12 border-t border-white/20 pt-16 md:grid-cols-3">
+          {metricasAutoridade.map((met, i) => (
+            <div key={i} className="flex flex-col">
+              <h4 className="mb-3 text-5xl font-light tracking-tighter text-white lg:text-6xl">
+                {met.dado}
+              </h4>
+              <p className="font-light leading-relaxed text-neutral-400">
+                {met.descricao}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
