@@ -130,10 +130,20 @@ export default function Hero() {
         {/* Espaço antes do CTA */}
         <div className="mt-12" />
 
-        {/* CTA */}
-        <button className="w-fit rounded-full border border-white/80 px-10 py-4 text-sm uppercase tracking-[0.2em] text-white transition-all duration-500 hover:bg-white hover:text-black">
-          Consultoria Gratuita
-        </button>
+                {/* CTA */}
+        <a
+          href="https://wa.me/5511999999999?text=Olá!%20Gostaria%20de%20agendar%20uma%20Consultoria%20de%20Viabilidade%20para%20meu%20empreendimento."
+          target="_blank"
+          rel="noopener noreferrer"
+className="group inline-flex w-fit items-center gap-3 rounded-full bg-[#FF683D] px-10 py-4 text-sm font-semibold uppercase tracking-[0.15em] text-white transition-all duration-300 hover:bg-white hover:text-black"
+        >
+          Quero minha Consultoria → 15 min
+          <svg className="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 16 16" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 12L10 8L6 4" />
+          </svg>
+        </a>
+
+
 
         {/* Espaço no fundo */}
         <div className="flex-1" />

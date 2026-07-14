@@ -18,7 +18,7 @@ export default function Footer() {
           </div>
 
           {/* Links */}
-          <div className="grid grid-cols-2 gap-12 md:grid-cols-3">
+          <div className="grid grid-cols-3 gap-12">
             <div>
               <h5 className="mb-4 text-xs uppercase tracking-widest text-white">
                 Navegue
@@ -40,14 +40,13 @@ export default function Footer() {
                 <li>Seg–Sex, 8h–18h</li>
               </ul>
             </div>
-            <div className="col-span-2 md:col-span-1">
+            <div>
               <h5 className="mb-4 text-xs uppercase tracking-widest text-white">
-                Redes
+                Legal
               </h5>
               <ul className="space-y-3 text-sm">
-                <li><a href="#" className="transition-colors hover:text-white">LinkedIn</a></li>
-                <li><a href="#" className="transition-colors hover:text-white">Instagram</a></li>
-                <li><a href="#" className="transition-colors hover:text-white">YouTube</a></li>
+                <li><a href="#" className="transition-colors hover:text-white">Política de Privacidade</a></li>
+                <li><a href="#" className="transition-colors hover:text-white">Termos de Uso</a></li>
               </ul>
             </div>
           </div>
